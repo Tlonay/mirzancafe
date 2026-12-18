@@ -1,0 +1,24 @@
+MIRZAN WEB + MENU + NFC KURULUMU
+================================
+
+Bu paket şunları içerir:
+- /index.html: mevcut Mirzan ana sitesi
+- /menu/index.html: mevcut QR menü
+- /nfc/index.html: NFC Google yorum + IBAN sayfası
+- favicon-32.png, favicon-192.png, apple-touch-icon.png: Mirzan sekme simgesi
+- netlify/functions/settings.mjs: parola korumalı yönetim ayarları
+- netlify.toml: Netlify Functions ayarı
+
+YAYINLAMA
+1) ZIP içeriğini açın. Dosyaları tek bir site klasörü olarak Netlify'a yayınlayın; mevcut sitenin kök index.html dosyası bu paketteki index.html ile değişir.
+2) Netlify > Site configuration > Environment variables bölümünde MIRZAN_ADMIN_PASSWORD adında bir değişken oluşturun. Uzun, tahmin edilmesi zor bir parola belirleyin. Bu parolayı HTML dosyasına yazmayın.
+3) Netlify'da yeni deploy yapın. Functions çalışması için site Netlify üzerinde deploy edilmelidir.
+4) https://mirzancafe.com/nfc adresini test edin. Yönetim ekranını açmak için https://mirzancafe.com/nfc#admin adresini kullanın; parola ile giriş yapın.
+5) Yönetim paneline Google değerlendirme URL'sini, IBAN'ı, banka adını ve hesap sahibi bilgisini girip kaydedin. Kaydedilen bilgiler tüm ziyaretçilere yansır.
+6) NFC karta yalnızca https://mirzancafe.com/nfc bağlantısını yazın.
+
+ÖNEMLİ
+- Gerçek Google değerlendirme URL'si ve IBAN bu pakete eklenmedi; yönetim panelinden girilmelidir.
+- Google yorumları için ödül/indirim teklif etmeyin ve yalnızca memnun müşterilerden yorum istemeyin.
+- Bu paket, mevcut HTML dosyalarını koruyup /menu ve /nfc yollarına yerleştirir. Ana sayfanın kendi eski içerik yönetim (#admin) özelliği mevcut HTML içinde korunmuştur.
+- Netlify ortam değişkenini tanımlamadan NFC yönetim paneline giriş/kaydetme çalışmaz.
